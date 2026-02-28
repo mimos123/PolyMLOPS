@@ -1,0 +1,22 @@
+{
+  "runs": [
+    {
+      "timestamp": "2026-02-28T05:29:22.779130",
+      "drift_score": 0.01,
+      "alert_level": "OK",
+      "quality_ok": true
+    },
+    {
+      "timestamp": "2026-02-28T05:30:09.722798",
+      "drift_score": 1.0,
+      "alert_level": "CRITICAL",
+      "quality_ok": true
+    },
+    {
+      "timestamp": "2026-02-28T05:30:55.190530",
+      "drift_score": 1.0,
+      "alert_level": "CRITICAL",
+      "quality_ok": true
+    }
+  ]
+}

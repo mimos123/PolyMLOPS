@@ -1,0 +1,58 @@
+stages:
+  download_data:
+    cmd: python -c "
+import tensorflow as tf, numpy as np, os
+os.makedirs('data/cifar10', exist_ok=True)
+(x_tr, y_tr), (x_te, y_te) = tf.keras.datasets.cifar10.load_data()
+np.save('data/cifar10/x_train.npy', x_tr)
+np.save('data/cifar10/y_train.npy', y_tr)
+np.save('data/cifar10/x_test.npy',  x_te)
+np.save('data/cifar10/y_test.npy',  y_te)
+print('CIFAR-10 saved to data/cifar10/')
+"
+    deps: []
+    outs:
+      - data/cifar10/x_train.npy
+      - data/cifar10/y_train.npy
+      - data/cifar10/x_test.npy
+      - data/cifar10/y_test.npy
+
+  train:
+    cmd: python scripts/run_training.py --epochs 20 --batch-size 64 --lr 0.001
+    deps:
+      - data/cifar10/x_train.npy
+      - data/cifar10/y_train.npy
+      - data/cifar10/x_test.npy
+      - data/cifar10/y_test.npy
+      - src/model/cnn.py
+      - src/steps/ingest_data.py
+      - src/steps/validate_data.py
+      - src/steps/split_data.py
+      - src/steps/preprocess.py
+      - src/steps/train.py
+      - src/steps/evaluate.py
+      - src/steps/register_model.py
+      - src/steps/export_model.py
+      - src/pipelines/training_pipeline.py
+    outs:
+      - model_export/saved_model
+      - model_export/model.keras
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+  monitor:
+    cmd: python scripts/run_monitoring.py
+    deps:
+      - data/cifar10/x_test.npy
+      - src/steps/collect_inference_data.py
+      - src/steps/run_evidently_report.py
+      - src/steps/trigger_decision.py
+      - src/steps/store_monitoring_artifacts.py
+      - src/pipelines/monitoring_pipeline.py
+    outs:
+      - monitoring/reports:
+          cache: false
+    metrics:
+      - monitoring/retrain_decisions.json:
+          cache: false

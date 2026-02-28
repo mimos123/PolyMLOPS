@@ -1,0 +1,8 @@
+# DVC config for running inside Docker (MinIO accessible via service name)
+[core]
+    remote = minio
+['remote "minio"']
+    url = s3://dvc-storage
+    endpointurl = http://minio:9000
+    access_key_id = minioadmin
+    secret_access_key = minioadmin

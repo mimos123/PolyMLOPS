@@ -1,0 +1,61 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+*.egg
+
+# Virtual envs
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (tracked by DVC, not Git)
+data/cifar10/
+model_export/
+
+# DVC local cache
+.dvc/cache/
+.dvc/tmp/
+
+# Monitoring reports (generated at runtime)
+monitoring/reports/
+monitoring/inference_log.csv
+monitoring/retrain_decisions.json
+
+# Docker volumes
+mysql_data/
+minio_data/
+
+# ZenML local
+.zen/
